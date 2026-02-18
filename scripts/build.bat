@@ -40,7 +40,7 @@ if errorlevel 1 (
 )
 
 cd dist
-call bestzip ..\dist.zip *
+call bestzip ..\ZenHordesArma.%~1.zip *
 if errorlevel 1 echo Bestzip failed
 cd ..
 
