@@ -4,7 +4,7 @@ import * as path from "path";
 export const exportActionEffects = async () => {
   // Get file from the main repo
   const response = await fetch(
-    "https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/packages/myhordes-fixtures/src/templates/Data/ActionEffectProvider.php"
+    "https://gitlab.com/Adri-/myhordes/-/raw/arma/packages/myhordes-fixtures/src/templates/Data/ActionEffectProvider.php"
   );
   const text = await response.text();
 

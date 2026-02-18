@@ -1,7 +1,7 @@
 <?php
 
 // URL of the remote ItemGroupDataService.php file
-$remoteUrl = 'https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/packages/myhordes-fixtures/src/templates/Service/ItemGroupDataService.php';
+$remoteUrl = 'https://gitlab.com/Adri-/myhordes/-/raw/arma/packages/myhordes-fixtures/src/templates/Service/ItemGroupDataService.php';
 
 // Local path to save the fetched ItemGroupDataService.php file
 $localFilePath = __DIR__ . '/data/ItemGroupDataService.php';

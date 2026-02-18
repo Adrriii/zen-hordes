@@ -260,7 +260,7 @@ type DistributionDistanceItem = {
 export const exportRules = async () => {
   // Get file from the main repo
   const response = await fetch(
-    "https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/config/app/rules.yml"
+    "https://gitlab.com/Adri-/myhordes/-/raw/arma/config/app/rules.yml"
   );
   const text = await response.text();
   return YAML.parse(text) as RulesConfig;

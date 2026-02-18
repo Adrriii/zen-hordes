@@ -1,7 +1,7 @@
 <?php
 
 // URL of the remote RuinDataService.php file
-$remoteUrl = 'https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/packages/myhordes-fixtures/src/templates/Service/RuinDataService.php';
+$remoteUrl = 'https://gitlab.com/Adri-/myhordes/-/raw/arma/packages/myhordes-fixtures/src/templates/Service/RuinDataService.php';
 
 // Local path to save the fetched RuinDataService.php file
 $localFilePath = __DIR__ . '/data/RuinDataService.php';

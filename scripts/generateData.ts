@@ -2604,7 +2604,7 @@ const generateTypes = () => {
   }
 
   const api = new Api({
-    baseUrl: "https://myhordes.eu/api/x",
+    baseUrl: "https://hordes.arma.geddon.fr/api/x",
   });
 
   api.setSecurityData({

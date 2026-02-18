@@ -1,7 +1,7 @@
 <?php
 
 // URL of the remote RecipeDataService.php file
-$remoteUrl = 'https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/packages/myhordes-fixtures/src/templates/Service/RecipeDataService.php';
+$remoteUrl = 'https://gitlab.com/Adri-/myhordes/-/raw/arma/packages/myhordes-fixtures/src/templates/Service/RecipeDataService.php';
 
 // Local path to save the fetched RecipeDataService.php file
 $localFilePath = __DIR__ . '/data/RecipeDataService.php';

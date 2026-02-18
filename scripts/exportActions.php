@@ -1,7 +1,7 @@
 <?php
 
 // URL of the remote php file
-$remoteUrl = 'https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/packages/myhordes-fixtures/src/templates/Service/ActionDataService.php';
+$remoteUrl = 'https://gitlab.com/Adri-/myhordes/-/raw/arma/packages/myhordes-fixtures/src/templates/Service/ActionDataService.php';
 
 // Local path to save the fetched php file
 $localFilePath = __DIR__ . '/data/ActionDataService.php';

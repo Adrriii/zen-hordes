@@ -22,7 +22,7 @@ const getTitleName = (names: Record<Lang, string | string[]>, lang: Lang) => {
 export const exportTitles = async () => {
   // Get file from the main repo
   const response = await fetch(
-    "https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/packages/myhordes-fixtures/src/templates/Service/AwardTitleDataService.php"
+    "https://gitlab.com/Adri-/myhordes/-/raw/arma/packages/myhordes-fixtures/src/templates/Service/AwardTitleDataService.php"
   );
   const text = await response.text();
 
@@ -65,7 +65,7 @@ export const exportTitles = async () => {
   // Get title translations from the main repo
   for (const lang of [Lang.EN, Lang.FR, Lang.ES]) {
     const titlesResponse = await fetch(
-      `https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/translations/game+intl-icu.${lang}.yml`
+      `https://gitlab.com/Adri-/myhordes/-/raw/arma/translations/game+intl-icu.${lang}.yml`
     );
     const titlesText = await titlesResponse.text();
     const titlesData = YAML.parse(titlesText);
@@ -98,7 +98,7 @@ export const exportTitles = async () => {
 
   // Get points from the main repo
   const pointsResponse = await fetch(
-    "https://gitlab.com/eternaltwin/myhordes/myhordes/-/raw/master/src/Service/User/PictoService.php"
+    "https://gitlab.com/Adri-/myhordes/-/raw/arma/src/Service/User/PictoService.php"
   );
   const pointsText = await pointsResponse.text();
   const sanitizedPointsText = pointsText.replace(/\s+/gm, "");
