@@ -1,4 +1,3 @@
-import { getTownId, getUserId } from "../contentScript/externalSiteUpdater";
 import { store } from "../contentScript/store";
 
 // This value will be replaced at build time by webpack's DefinePlugin
@@ -40,6 +39,7 @@ export const Server = {
       }[];
     }[];
   }> => {
+    if (!SERVER_URL) return { success: true, towns: [] };
     const response = await fetch(`${SERVER_URL}/maps`, {
       method: "POST",
       headers: {
@@ -47,7 +47,7 @@ export const Server = {
       },
       body: JSON.stringify({
         townIds,
-        userId: getUserId(),
+        userId: 0,
         key: store["user-key"],
       }),
     });
@@ -114,14 +114,15 @@ export const Server = {
       }[];
     } | null;
   }> => {
+    if (!SERVER_URL) return { success: true, town: null };
     const response = await fetch(`${SERVER_URL}/town`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        townId: getTownId(),
-        userId: getUserId(),
+        townId: 0,
+        userId: 0,
         key: store["user-key"],
       }),
     });

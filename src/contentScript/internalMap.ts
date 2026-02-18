@@ -2,7 +2,6 @@ import { items } from "../data/items";
 import { ASSETS } from "../utils/constants";
 import { Server } from "../utils/server";
 import { getRelativeTime } from "./betterTooltips";
-import { getTownId } from "./externalSiteUpdater";
 import { memory, store } from "./store";
 import { t } from "./translate";
 
@@ -258,7 +257,7 @@ let townUpdaterInitialized = false;
 
 export const fetchTownData = async () => {
   try {
-    const townId = getTownId();
+    const townId = 0;
     if (!townId) return;
 
     const townData = await Server.town();

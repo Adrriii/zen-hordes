@@ -21,8 +21,6 @@ import {
   displayClairvoyanceAnalysis,
   displayClairvoyanceInstructions,
 } from "./clairvoyance";
-import { displayExternalCityLinks } from "./externalCityLink";
-import { displayUpdateButton } from "./externalSiteUpdater";
 import { offKey } from "./hooks/offKey";
 import { onClick } from "./hooks/onClick";
 import { onEvent } from "./hooks/onEvent";
@@ -86,8 +84,6 @@ import { insertWiki, openItemInWiki } from "./wiki";
   // to be added to the DOM should be handled here
   onMount((node) => {
     trackBank(node);
-    displayExternalCityLinks(node);
-    displayUpdateButton(node);
     insertBetterItemTooltips(node);
     insertBetterMapRuinTooltips(node);
     insertBetterMapZoneTooltips(node);

@@ -15,9 +15,6 @@ import {
   displayCampingCalculator,
   updateCampingCalculatorWithCurrentParams,
 } from "./campingCalculator";
-import { displayExternalCityLinks } from "./externalCityLink";
-import { ExternalSiteName } from "./externalSites";
-import { displayUpdateButton } from "./externalSiteUpdater";
 import { insertBetterMapRuinTooltips } from "./ruins";
 import { displayShamanSoulsButton } from "./shamanSoulsButton";
 import { insertShoppingListToggle } from "./shoppingList";
@@ -64,42 +61,6 @@ export const listenToBackgroundMessages = async () => {
                 document.body.classList.add("zen-map-preview-enabled");
               } else {
                 document.body.classList.remove("zen-map-preview-enabled");
-              }
-              break;
-            }
-            case "external-city-links": {
-              const list = value.enabled as ExternalSiteName[];
-              setStore("external-city-links", list);
-
-              // Remove existing external links
-              const existing = document.querySelectorAll(".zen-external-link");
-              existing.forEach((node) => {
-                node.remove();
-              });
-
-              // Display external links
-              const anchor = document.querySelector<HTMLElement>(
-                ".view-town[data-town-id]"
-              );
-              if (anchor) {
-                displayExternalCityLinks(anchor);
-              }
-              break;
-            }
-            case "external-sites-to-update": {
-              const list = value.enabled as ExternalSiteName[];
-              setStore("external-sites-to-update", list);
-
-              // Refresh update button
-              const button = document.querySelector(".zen-update-button");
-              if (button) {
-                button.remove();
-              }
-
-              const target =
-                document.querySelector<HTMLElement>(".inventory.desert");
-              if (target) {
-                displayUpdateButton(target);
               }
               break;
             }
@@ -276,23 +237,6 @@ export const listenToBackgroundMessages = async () => {
             }
           } else {
             console.error("Unknown option:", value.name);
-          }
-          break;
-        }
-        case Action.RefreshDesert: {
-          // Refresh external site updater
-          const existing = document.querySelectorAll(
-            ".zen-update-button, .zen-update-error"
-          );
-
-          existing.forEach((node) => {
-            node.remove();
-          });
-
-          const inventory =
-            document.querySelector<HTMLElement>(".inventory.desert");
-          if (inventory) {
-            displayUpdateButton(inventory);
           }
           break;
         }

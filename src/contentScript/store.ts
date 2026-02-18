@@ -1,7 +1,6 @@
 import { ItemId } from "../data/types";
 import { DEFAULT_SHOPPING_LIST } from "../utils/constants";
 import { TownResponse } from "../utils/server";
-import { ExternalSiteName } from "./externalSites";
 
 /**
  * Store values should never be changed directly,
@@ -12,8 +11,8 @@ export const store = {
   "enhance-css": true,
   "bank-tracker": true,
   "map-preview": true,
-  "external-city-links": ["FM", "GH"] as ExternalSiteName[],
-  "external-sites-to-update": ["ZH", "FM", "GH", "MHO"] as ExternalSiteName[],
+  "external-city-links": [],
+  "external-sites-to-update": [],
   "better-tooltips": true,
   "shaman-souls-button": true,
   wiki: true,
@@ -94,14 +93,9 @@ export const initStore = async () => {
   // ZH is a newly added external site, we need to add it to existing users without overwriting their settings
   if (
     !data["zh-update-added"] &&
-    data["external-sites-to-update"] &&
-    !data["external-sites-to-update"].includes(ExternalSiteName.ZH)
+    data["external-sites-to-update"]
   ) {
     data["zh-update-added"] = true;
-    data["external-sites-to-update"] = [
-      ExternalSiteName.ZH,
-      ...data["external-sites-to-update"],
-    ];
     await chrome.storage.sync.set({
       "zh-update-added": true,
       "external-sites-to-update": data["external-sites-to-update"],

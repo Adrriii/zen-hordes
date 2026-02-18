@@ -3,13 +3,10 @@ import "@fontsource/roboto/400.css";
 import "@fontsource/roboto/500.css";
 import "@fontsource/roboto/700.css";
 import {
-  Checkbox,
   CssBaseline,
   Divider,
-  FormControl,
   FormControlLabel,
   FormGroup,
-  FormLabel,
   GlobalStyles,
   Switch,
   TextField,
@@ -18,7 +15,6 @@ import {
 } from "@mui/material";
 import React, { useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
-import { ExternalSite, ExternalSiteName } from "./contentScript/externalSites";
 import { Version } from "./utils/Version";
 import { theme } from "./utils/theme";
 import { websiteUrls } from "./utils/constants";
@@ -136,16 +132,6 @@ const Popup = () => {
   const [maxApInvestment, setMaxApInvestment] = useState(true);
   const [fullLogs, setFullLogs] = useState(true);
   const [autoOpenBag, setAutoOpenBag] = useState(true);
-  const [externalSiteLinks, setExternalSiteLinks] = useState([
-    ExternalSiteName.FM,
-    ExternalSiteName.GH,
-  ]);
-  const [externalSitesToUpdate, setExternalSitesToUpdate] = useState([
-    ExternalSiteName.ZH,
-    ExternalSiteName.FM,
-    ExternalSiteName.GH,
-    ExternalSiteName.MHO,
-  ]);
   const [userKey, setUserKey] = useState("");
   const [lang, setLang] = useState<Lang>(Lang.EN);
 
@@ -195,22 +181,6 @@ const Popup = () => {
         typeof data["auto-open-bag"] === "boolean"
           ? data["auto-open-bag"]
           : true
-      );
-      setExternalSiteLinks(
-        (data["external-city-links"] as ExternalSiteName[] | undefined) ?? [
-          ExternalSiteName.FM,
-          ExternalSiteName.GH,
-        ]
-      );
-      setExternalSitesToUpdate(
-        (data["external-sites-to-update"] as
-          | ExternalSiteName[]
-          | undefined) ?? [
-          ExternalSiteName.ZH,
-          ExternalSiteName.FM,
-          ExternalSiteName.GH,
-          ExternalSiteName.MHO,
-        ]
       );
       setUserKey(data["user-key"] ? String(data["user-key"]) : "");
       setLang((data["hordes-lang"] as Lang | undefined) ?? Lang.EN);
@@ -318,31 +288,6 @@ const Popup = () => {
     await setFeature("auto-open-bag", event.target.checked);
   };
 
-  const handleExternalSiteLinksChange =
-    (name: ExternalSiteName) =>
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const updatedExternalSiteLinks = event.target.checked
-        ? [...externalSiteLinks, name]
-        : externalSiteLinks.filter((link) => link !== name);
-
-      setExternalSiteLinks(updatedExternalSiteLinks);
-      await setFeature("external-city-links", updatedExternalSiteLinks);
-    };
-
-  const handleExternalSitesToUpdateChange =
-    (name: ExternalSiteName) =>
-    async (event: React.ChangeEvent<HTMLInputElement>) => {
-      const updatedExternalSitesToUpdate = event.target.checked
-        ? [...externalSitesToUpdate, name]
-        : externalSitesToUpdate.filter((site) => site !== name);
-
-      setExternalSitesToUpdate(updatedExternalSitesToUpdate);
-      await setFeature(
-        "external-sites-to-update",
-        updatedExternalSitesToUpdate
-      );
-    };
-
   const handleUserKeyChange = async (
     event: React.ChangeEvent<HTMLInputElement>
   ) => {
@@ -364,7 +309,7 @@ const Popup = () => {
         }}
       />
       <Typography variant="h6" sx={{ textAlign: "center", mt: 1 }}>
-        Zen Hordes
+        Zen Hordes (Arma)
       </Typography>
       <FormGroup>
         <FormControlLabel
@@ -532,63 +477,6 @@ const Popup = () => {
           }
           sx={{ mx: 1 }}
         />
-        <Divider sx={{ my: 1 }} />
-        <FormControl component="fieldset" size="small" sx={{ mx: 1 }}>
-          <FormLabel component="legend" sx={{ typography: "body2" }}>
-            {t("external-city-links")}
-          </FormLabel>
-          <FormGroup aria-label="position" row>
-            {Object.values(ExternalSiteName).map(
-              (name) =>
-                !!ExternalSite[name].townUrl && (
-                  <FormControlLabel
-                    key={name}
-                    value={name}
-                    control={
-                      <Checkbox
-                        checked={externalSiteLinks.includes(name)}
-                        onChange={handleExternalSiteLinksChange(name)}
-                        size="small"
-                      />
-                    }
-                    label={name}
-                    labelPlacement="end"
-                    sx={{
-                      "& .MuiFormControlLabel-label": { typography: "body2" },
-                    }}
-                  />
-                )
-            )}
-          </FormGroup>
-        </FormControl>
-        <FormControl component="fieldset" size="small" sx={{ mx: 1 }}>
-          <FormLabel component="legend" sx={{ typography: "body2" }}>
-            {t("update-sites")}
-          </FormLabel>
-          <FormGroup aria-label="position" row>
-            {Object.values(ExternalSiteName).map(
-              (name) =>
-                !!ExternalSite[name].updateUrl && (
-                  <FormControlLabel
-                    key={name}
-                    value={name}
-                    control={
-                      <Checkbox
-                        checked={externalSitesToUpdate.includes(name)}
-                        onChange={handleExternalSitesToUpdateChange(name)}
-                        size="small"
-                      />
-                    }
-                    label={name}
-                    labelPlacement="end"
-                    sx={{
-                      "& .MuiFormControlLabel-label": { typography: "body2" },
-                    }}
-                  />
-                )
-            )}
-          </FormGroup>
-        </FormControl>
         <Divider sx={{ my: 1 }} />
         <TextField
           label={t("user-key")}
