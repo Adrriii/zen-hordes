@@ -15,7 +15,8 @@
     "style": "prettier --write \"src/**/*.{ts,tsx}\"",
     "preinstall": "npx only-allow pnpm",
     "data:generate": "tsx ./scripts/generateData.ts",
-    "mh-api:get-types": "sh ./scripts/getMhApiTypes.sh"
+    "mh-api:get-types": "sh ./scripts/getMhApiTypes.sh",
+	"mh-api:get-types:win": "scripts\\getMhApiTypes.bat"
   },
   "author": "Zenoo",
   "license": "MIT",
