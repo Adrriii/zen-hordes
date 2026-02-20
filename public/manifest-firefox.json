@@ -47,10 +47,14 @@
   ],
   "browser_specific_settings": {
     "gecko": {
-      "id": "zen-hordes@franckdemoute.fr"
+      "id": "adrien.boitelle@gmail.com",
+      "data_collection_permissions": {
+        "required": ["none"],
+        "optional": []
+      }
     },
     "gecko_android": {
-      "id": "zen-hordes@franckdemoute.fr"
+      "id": "adrien.boitelle@gmail.com"
     }
   }
 }
